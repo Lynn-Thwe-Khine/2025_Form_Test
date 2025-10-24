@@ -26,11 +26,13 @@ namespace Form_Test
 
                     TestButton testButton = new TestButton();
 
-                    testButton.Location = new Point(i * 50, j * 50);
+                    testButton.Location = new Point(50*i, j*50);
 
-                    testButton.Size = new Size(100, 500);
+                    testButton.Size = new Size(30, 50);
 
                     testButton.Text = "あいうえお";
+
+                    testButton.MouseHover+= hogehogeClick ;
 
 
 
@@ -40,8 +42,12 @@ namespace Form_Test
                 }
             }
         }
-        
-        
+
+
+        private void hogehogeClick(object sender,EventArgs e)
+        {
+            MessageBox.Show("ABCD");
+        }
 
         private void Form1_Load(object sender, EventArgs e)
         {
