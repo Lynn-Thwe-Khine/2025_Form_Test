@@ -12,46 +12,60 @@ namespace Form_Test
 {
     public partial class Form1 : Form
     {
+        const int BUTTON_SIZE_X = 100;
+        const int BUTTON_SIZE_Y = 100;
+
+        const int BOARD_SIZE_X =3;
+        const int BOARD_SIZE_Y = 3;
+
+        private TestButton[,] _buttonArray;
+
         public Form1()
         {
             InitializeComponent();
 
-            for (int i = 0; i < 6; i++)
+            _buttonArray = new TestButton[BOARD_SIZE_Y, BOARD_SIZE_X];
 
-
+            
+        for (int i = 0; i< BOARD_SIZE_X;i++)
             {
-
-                for (int j = 0; j < 4; j++)
+                for (int j = 0; j< BOARD_SIZE_Y; j++)
                 {
+                    // インスタンスの生成
+                    TestButton testButton =
+                        new TestButton(new Point(BUTTON_SIZE_X * i, BUTTON_SIZE_Y * j)
+                        ,new Size(BUTTON_SIZE_X, BUTTON_SIZE_Y),"あ") ;
 
-                    TestButton testButton = new TestButton();
+                    _buttonArray[j,i] = testButton;
 
-                    testButton.Location = new Point(50*i, j*50);
-
-                    testButton.Size = new Size(30, 50);
-
-                    testButton.Text = "あいうえお";
-
-                    testButton.MouseHover+= hogehogeClick ;
+        // ボタンの位置を設定
 
 
+        // ボタンの大きさを設定
 
 
-                    Controls.Add(testButton);
+        // ボタン内のテキストを設定
 
+
+        // Click Eventに　hogehogeClick関数を登録
+
+
+
+        // コントロールにボタンを追加
+        Controls.Add(testButton);
                 }
-            }
         }
 
-
-        private void hogehogeClick(object sender,EventArgs e)
-        {
-            MessageBox.Show("ABCD");
+            _buttonArray[1,0].SetEnable(true);
+           
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        
+        // 自動生成
+        private void button1_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("('(≧▽≦)'");
+                MessageBox.Show("クリック");
         }
     }
 }
+
